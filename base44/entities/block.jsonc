@@ -1,0 +1,46 @@
+// Block — Phase 2 (schema ready, feature behind a flag)
+// Phase 2 user blocks and mutes.
+{
+  "name": "Block",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Who blocked"
+    },
+    "blocked_user_id": {
+      "type": "string",
+      "description": "Who is blocked"
+    },
+    "kind": {
+      "type": "string",
+      "description": "Kind",
+      "enum": [
+        "block",
+        "mute"
+      ],
+      "default": "block"
+    }
+  },
+  "required": [
+    "user_id",
+    "blocked_user_id"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": false,
+    "delete": false
+  }
+}

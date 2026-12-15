@@ -1,0 +1,76 @@
+// Payment — Phase 3 (schema ready, feature behind a flag)
+// Phase 3 payment records from verified Stripe webhooks. No card data is ever stored.
+{
+  "name": "Payment",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "User"
+    },
+    "kind": {
+      "type": "string",
+      "description": "Kind",
+      "enum": [
+        "subscription",
+        "credit_pack",
+        "refund"
+      ]
+    },
+    "amount_cents": {
+      "type": "integer",
+      "description": "Amount in cents"
+    },
+    "currency": {
+      "type": "string",
+      "description": "Currency"
+    },
+    "status": {
+      "type": "string",
+      "description": "Status",
+      "enum": [
+        "succeeded",
+        "failed",
+        "refunded",
+        "pending"
+      ]
+    },
+    "stripe_event_id": {
+      "type": "string",
+      "description": "Stripe event id (idempotency)",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "receipt_url": {
+      "type": "string",
+      "description": "Stripe receipt"
+    }
+  },
+  "required": [
+    "user_id",
+    "kind",
+    "amount_cents"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": false,
+    "delete": false
+  }
+}

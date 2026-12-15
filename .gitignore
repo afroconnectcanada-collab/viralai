@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+
+# Base44: links your local copy to one specific Base44 app. Never commit it.
+base44/.app.jsonc
+base44/.types/

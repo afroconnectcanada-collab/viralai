@@ -1,0 +1,60 @@
+// Notification — Phase 1
+// In-app notifications (video ready, credits returned). Users can mark their own as read.
+{
+  "name": "Notification",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Recipient"
+    },
+    "type": {
+      "type": "string",
+      "description": "Type",
+      "enum": [
+        "video_ready",
+        "video_failed",
+        "credits_returned",
+        "system",
+        "like",
+        "comment",
+        "follow",
+        "mention"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "description": "Title"
+    },
+    "body": {
+      "type": "string",
+      "description": "Body"
+    },
+    "link": {
+      "type": "string",
+      "description": "In-app link"
+    },
+    "read": {
+      "type": "boolean",
+      "description": "Read by the user",
+      "default": false
+    }
+  },
+  "required": [
+    "user_id",
+    "type",
+    "title"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "data.user_id": "{{user.id}}"
+    },
+    "update": {
+      "data.user_id": "{{user.id}}"
+    },
+    "delete": {
+      "data.user_id": "{{user.id}}"
+    }
+  }
+}

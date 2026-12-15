@@ -1,0 +1,73 @@
+// TakedownRequest — Phase 1
+// Removal requests from anyone (users or not) about videos showing them without consent, or copyright.
+{
+  "name": "TakedownRequest",
+  "type": "object",
+  "properties": {
+    "requester_name": {
+      "type": "string",
+      "description": "Name"
+    },
+    "requester_email": {
+      "type": "string",
+      "description": "Email for follow-up"
+    },
+    "video_url": {
+      "type": "string",
+      "description": "Link to the video"
+    },
+    "share_id": {
+      "type": "string",
+      "description": "Share id parsed from the link"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Reason",
+      "enum": [
+        "shows_me_without_consent",
+        "minor",
+        "impersonation",
+        "copyright",
+        "other"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "description": "Details"
+    },
+    "status": {
+      "type": "string",
+      "description": "Status",
+      "enum": [
+        "new",
+        "reviewing",
+        "removed",
+        "rejected"
+      ],
+      "default": "new"
+    },
+    "outcome_notes": {
+      "type": "string",
+      "description": "What was done"
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When resolved"
+    }
+  },
+  "required": [
+    "requester_email",
+    "reason"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": false,
+    "delete": false
+  }
+}

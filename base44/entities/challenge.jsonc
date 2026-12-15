@@ -1,0 +1,86 @@
+// Challenge — Phase 4 (schema ready, feature behind a flag)
+// Phase 4 weekly style challenges.
+{
+  "name": "Challenge",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Title"
+    },
+    "slug": {
+      "type": "string",
+      "description": "Slug"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description"
+    },
+    "rules": {
+      "type": "string",
+      "description": "Published rules"
+    },
+    "template_slug": {
+      "type": "string",
+      "description": "Featured style"
+    },
+    "hashtag": {
+      "type": "string",
+      "description": "Featured hashtag"
+    },
+    "starts_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Start"
+    },
+    "closes_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Close"
+    },
+    "judging": {
+      "type": "string",
+      "description": "How winners are chosen",
+      "enum": [
+        "reactions",
+        "judges",
+        "both"
+      ],
+      "default": "reactions"
+    },
+    "prize": {
+      "type": "string",
+      "description": "Prize"
+    },
+    "status": {
+      "type": "string",
+      "description": "Status",
+      "enum": [
+        "draft",
+        "scheduled",
+        "active",
+        "paused",
+        "closed"
+      ],
+      "default": "draft"
+    },
+    "is_sponsored": {
+      "type": "boolean",
+      "description": "Sponsored, always labelled",
+      "default": false
+    },
+    "sponsor_name": {
+      "type": "string",
+      "description": "Sponsor"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "create": false,
+    "read": true,
+    "update": false,
+    "delete": false
+  }
+}

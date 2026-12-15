@@ -1,0 +1,55 @@
+// Message — Phase 4 (schema ready, feature behind a flag)
+// Later-phase direct messages. Mutual followers only by default; others go to requests.
+{
+  "name": "Message",
+  "type": "object",
+  "properties": {
+    "sender_id": {
+      "type": "string",
+      "description": "Sender"
+    },
+    "recipient_id": {
+      "type": "string",
+      "description": "Recipient"
+    },
+    "body": {
+      "type": "string",
+      "description": "Text"
+    },
+    "is_request": {
+      "type": "boolean",
+      "description": "Pending message request",
+      "default": false
+    },
+    "read": {
+      "type": "boolean",
+      "description": "Read",
+      "default": false
+    }
+  },
+  "required": [
+    "sender_id",
+    "recipient_id",
+    "body"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "data.sender_id": "{{user.id}}"
+        },
+        {
+          "data.recipient_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": false,
+    "delete": false
+  }
+}

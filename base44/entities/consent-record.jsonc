@@ -1,0 +1,65 @@
+// ConsentRecord — Phase 1
+// Exact consent wording a user accepted, when, and for which asset.
+{
+  "name": "ConsentRecord",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "User id"
+    },
+    "asset_id": {
+      "type": "string",
+      "description": "MediaAsset id the consent covers (if any)"
+    },
+    "consent_type": {
+      "type": "string",
+      "description": "Consent type",
+      "enum": [
+        "self_or_permission",
+        "second_person_permission",
+        "age_confirmation",
+        "terms_acceptance"
+      ]
+    },
+    "wording_version": {
+      "type": "string",
+      "description": "Version of the wording, e.g. v1"
+    },
+    "wording_text": {
+      "type": "string",
+      "description": "Exact wording shown"
+    },
+    "accepted_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When accepted"
+    },
+    "user_agent": {
+      "type": "string",
+      "description": "Browser user agent"
+    }
+  },
+  "required": [
+    "user_id",
+    "consent_type",
+    "wording_text"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": false,
+    "delete": false
+  }
+}

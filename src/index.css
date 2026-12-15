@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* VIRALAI design tokens. Dark is the default theme (video looks best on dark);
+   light mode is available from the profile menu. All pairs checked for WCAG AA. */
+:root,
+.dark {
+  --c-bg: 11 10 18;          /* #0B0A12 */
+  --c-surface: 21 19 31;     /* #15131F */
+  --c-surface-2: 30 27 44;   /* #1E1B2C */
+  --c-line: 44 40 64;        /* #2C2840 */
+  --c-ink: 245 243 255;      /* #F5F3FF  — 17.9:1 on bg */
+  --c-muted: 168 162 196;    /* #A8A2C4  — 7.9:1 on bg */
+  --c-primary: 255 61 127;   /* #FF3D7F  hot pink */
+  --c-primary-ink: 26 7 16;  /* #1A0710  — 6.6:1 on primary */
+  --c-accent: 255 154 46;    /* #FF9A2E  sunset orange */
+  --c-success: 52 211 153;
+  --c-warning: 251 191 36;
+  --c-danger: 248 113 113;
+  color-scheme: dark;
+}
+
+.light {
+  --c-bg: 255 248 242;       /* #FFF8F2 */
+  --c-surface: 255 255 255;
+  --c-surface-2: 250 240 232;
+  --c-line: 233 220 210;
+  --c-ink: 23 18 31;         /* #17121F — 17:1 */
+  --c-muted: 88 82 108;      /* #58526C — 6.9:1 */
+  --c-primary: 214 0 90;     /* #D6005A */
+  --c-primary-ink: 255 255 255; /* 5.3:1 */
+  --c-accent: 196 90 0;
+  --c-success: 4 120 87;
+  --c-warning: 161 98 7;
+  --c-danger: 185 28 28;
+  color-scheme: light;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-bg text-ink font-body antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.brand-gradient { background-image: linear-gradient(110deg, rgb(var(--c-primary)) 0%, rgb(var(--c-accent)) 55%, #FFD23F 100%); }
+.brand-text { @apply bg-clip-text text-transparent; background-image: linear-gradient(110deg, rgb(var(--c-primary)), rgb(var(--c-accent)) 60%, #FFD23F); }
+
+.focus-ring { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg; }
+
+.skeleton { @apply animate-pulse rounded-xl bg-surface2; }
+
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+@keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+.shimmer { background-size: 200% 200%; animation: shimmer 3s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty, .shimmer, .animate-pulse, .animate-spin { animation: none !important; }
+}

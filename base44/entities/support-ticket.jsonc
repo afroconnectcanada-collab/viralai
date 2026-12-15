@@ -1,0 +1,59 @@
+// SupportTicket — Phase 3 (schema ready, feature behind a flag)
+// Support requests, including escalations from the AI support assistant.
+{
+  "name": "SupportTicket",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "User"
+    },
+    "email": {
+      "type": "string",
+      "description": "Contact email"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Subject"
+    },
+    "body": {
+      "type": "string",
+      "description": "Message"
+    },
+    "status": {
+      "type": "string",
+      "description": "Status",
+      "enum": [
+        "open",
+        "pending",
+        "resolved"
+      ],
+      "default": "open"
+    },
+    "escalated_from_ai": {
+      "type": "boolean",
+      "description": "Escalated by the AI assistant",
+      "default": false
+    }
+  },
+  "required": [
+    "subject"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": false,
+    "delete": false
+  }
+}

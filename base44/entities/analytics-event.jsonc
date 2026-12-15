@@ -1,0 +1,33 @@
+// AnalyticsEvent — Phase 1
+// Server-recorded product events used for activation, time-to-first-video and funnel metrics.
+{
+  "name": "AnalyticsEvent",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "User id, if known"
+    },
+    "event": {
+      "type": "string",
+      "description": "e.g. signup, upload_registered, generation_created, generation_completed, share_link_created, download"
+    },
+    "properties": {
+      "type": "object",
+      "description": "Event properties"
+    }
+  },
+  "required": [
+    "event"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": false,
+    "delete": false
+  }
+}

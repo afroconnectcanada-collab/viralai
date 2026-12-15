@@ -1,0 +1,26 @@
+// Like — Phase 2 (schema ready, feature behind a flag)
+// Phase 2 likes.
+{
+  "name": "Like",
+  "type": "object",
+  "properties": {
+    "post_id": {
+      "type": "string",
+      "description": "Post"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "User"
+    }
+  },
+  "required": [
+    "post_id",
+    "user_id"
+  ],
+  "rls": {
+    "create": false,
+    "read": true,
+    "update": false,
+    "delete": false
+  }
+}

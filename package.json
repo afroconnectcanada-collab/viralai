@@ -1,0 +1,33 @@
+{
+  "name": "viralai",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "VIRALAI \u2014 Create. Play. Share. Go Viral. AI photo-to-video entertainment platform (Base44 full-stack project).",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "base44:dev": "base44 dev",
+    "base44:deploy": "base44 deploy --build -y",
+    "test": "node --experimental-strip-types --no-warnings --import ./tests/harness/register.mjs tests/backend.test.mjs"
+  },
+  "dependencies": {
+    "@base44/sdk": "latest",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "base44": "latest",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "vite": "^6.0.3"
+  }
+}

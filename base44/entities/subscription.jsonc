@@ -1,0 +1,90 @@
+// Subscription — Phase 3 (schema ready, feature behind a flag)
+// Phase 3 Stripe subscriptions.
+{
+  "name": "Subscription",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "User"
+    },
+    "plan": {
+      "type": "string",
+      "description": "Plan",
+      "enum": [
+        "plus",
+        "pro"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "description": "Status",
+      "enum": [
+        "trialing",
+        "active",
+        "past_due",
+        "canceled",
+        "incomplete"
+      ]
+    },
+    "stripe_customer_id": {
+      "type": "string",
+      "description": "Stripe customer",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "stripe_subscription_id": {
+      "type": "string",
+      "description": "Stripe subscription",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "currency": {
+      "type": "string",
+      "description": "Currency",
+      "default": "CAD"
+    },
+    "current_period_end": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Renews or ends"
+    },
+    "cancel_at_period_end": {
+      "type": "boolean",
+      "description": "Cancels at period end",
+      "default": false
+    }
+  },
+  "required": [
+    "user_id",
+    "plan",
+    "status"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": false,
+    "delete": false
+  }
+}

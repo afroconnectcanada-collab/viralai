@@ -1,0 +1,69 @@
+// Referral — Phase 4 (schema ready, feature behind a flag)
+// Phase 4 referrals. Rewards only after the new user verifies and completes a first generation.
+{
+  "name": "Referral",
+  "type": "object",
+  "properties": {
+    "referrer_id": {
+      "type": "string",
+      "description": "Referrer"
+    },
+    "referred_user_id": {
+      "type": "string",
+      "description": "New user"
+    },
+    "code": {
+      "type": "string",
+      "description": "Referral code"
+    },
+    "status": {
+      "type": "string",
+      "description": "Status",
+      "enum": [
+        "clicked",
+        "registered",
+        "activated",
+        "rewarded",
+        "held_for_review",
+        "rejected"
+      ],
+      "default": "clicked"
+    },
+    "reward_credits": {
+      "type": "integer",
+      "description": "Credits rewarded"
+    },
+    "fraud_signals": {
+      "type": "object",
+      "description": "Self-referral signals",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "referrer_id",
+    "code"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "data.referrer_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": false,
+    "delete": false
+  }
+}

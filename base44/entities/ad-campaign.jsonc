@@ -1,0 +1,70 @@
+// AdCampaign — Phase 4 (schema ready, feature behind a flag)
+// Phase 4 sponsored content campaigns. Always labelled as sponsored.
+{
+  "name": "AdCampaign",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Campaign"
+    },
+    "advertiser": {
+      "type": "string",
+      "description": "Advertiser"
+    },
+    "kind": {
+      "type": "string",
+      "description": "Kind",
+      "enum": [
+        "sponsored_challenge",
+        "sponsored_video",
+        "featured_creator",
+        "placement"
+      ]
+    },
+    "starts_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Start"
+    },
+    "ends_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "End"
+    },
+    "status": {
+      "type": "string",
+      "description": "Status",
+      "enum": [
+        "draft",
+        "active",
+        "paused",
+        "ended"
+      ],
+      "default": "draft"
+    },
+    "impressions": {
+      "type": "integer",
+      "description": "Impressions",
+      "default": 0
+    },
+    "clicks": {
+      "type": "integer",
+      "description": "Clicks",
+      "default": 0
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": false,
+    "delete": false
+  }
+}

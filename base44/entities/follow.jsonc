@@ -1,0 +1,26 @@
+// Follow — Phase 2 (schema ready, feature behind a flag)
+// Phase 2 follows.
+{
+  "name": "Follow",
+  "type": "object",
+  "properties": {
+    "follower_id": {
+      "type": "string",
+      "description": "Follower"
+    },
+    "following_id": {
+      "type": "string",
+      "description": "Followed creator"
+    }
+  },
+  "required": [
+    "follower_id",
+    "following_id"
+  ],
+  "rls": {
+    "create": false,
+    "read": true,
+    "update": false,
+    "delete": false
+  }
+}

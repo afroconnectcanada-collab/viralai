@@ -1,0 +1,102 @@
+// Post — Phase 2 (schema ready, feature behind a flag)
+// Phase 2 social feed post. Counters are a convenience; Like/Comment records are the source of truth.
+{
+  "name": "Post",
+  "type": "object",
+  "properties": {
+    "creator_id": {
+      "type": "string",
+      "description": "Creator user id"
+    },
+    "media_asset_id": {
+      "type": "string",
+      "description": "Video asset"
+    },
+    "caption": {
+      "type": "string",
+      "description": "Caption"
+    },
+    "hashtags": {
+      "type": "array",
+      "description": "Hashtags without #",
+      "items": {
+        "type": "string"
+      }
+    },
+    "visibility": {
+      "type": "string",
+      "description": "Visibility",
+      "enum": [
+        "public",
+        "followers",
+        "private"
+      ],
+      "default": "public"
+    },
+    "ai_label": {
+      "type": "boolean",
+      "description": "Shows 'Made with AI'",
+      "default": true
+    },
+    "template_slug": {
+      "type": "string",
+      "description": "Style used"
+    },
+    "is_official": {
+      "type": "boolean",
+      "description": "Posted by the official VIRALAI account",
+      "default": false
+    },
+    "is_sponsored": {
+      "type": "boolean",
+      "description": "Paid placement, always labelled",
+      "default": false
+    },
+    "like_count": {
+      "type": "integer",
+      "description": "Likes",
+      "default": 0
+    },
+    "comment_count": {
+      "type": "integer",
+      "description": "Comments",
+      "default": 0
+    },
+    "share_count": {
+      "type": "integer",
+      "description": "Shares",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "description": "Status",
+      "enum": [
+        "active",
+        "hidden",
+        "removed"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "creator_id",
+    "media_asset_id"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "data.status": "active"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": false,
+    "delete": false
+  }
+}

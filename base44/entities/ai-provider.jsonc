@@ -1,0 +1,60 @@
+// AIProvider — Phase 0
+// Registered AI generation providers. Runway Dev is the first. Others (fal.ai, Base44 AI Gateway) plug in behind the same adapter interface.
+{
+  "name": "AIProvider",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Adapter key, e.g. runway"
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name"
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "Provider may receive jobs",
+      "default": true
+    },
+    "is_default": {
+      "type": "boolean",
+      "description": "Default provider for new templates",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "description": "Last known availability",
+      "enum": [
+        "unknown",
+        "operational",
+        "degraded",
+        "down"
+      ],
+      "default": "unknown"
+    },
+    "last_checked_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last availability check"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Admin notes"
+    }
+  },
+  "required": [
+    "key",
+    "name"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": false,
+    "delete": false
+  }
+}

@@ -1,0 +1,129 @@
+// MediaAsset — Phase 1
+// Uploads and generated outputs. Files live in Base44 private storage (file_uri); viewers get short-lived signed URLs from getMediaUrl after an access check.
+{
+  "name": "MediaAsset",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Owner user id"
+    },
+    "type": {
+      "type": "string",
+      "description": "Asset type",
+      "enum": [
+        "upload",
+        "output",
+        "thumbnail",
+        "composite"
+      ],
+      "default": "upload"
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "Private storage URI"
+    },
+    "mime_type": {
+      "type": "string",
+      "description": "MIME type"
+    },
+    "size_bytes": {
+      "type": "integer",
+      "description": "File size in bytes"
+    },
+    "width": {
+      "type": "integer",
+      "description": "Width in pixels"
+    },
+    "height": {
+      "type": "integer",
+      "description": "Height in pixels"
+    },
+    "duration_seconds": {
+      "type": "number",
+      "description": "Duration for video"
+    },
+    "visibility": {
+      "type": "string",
+      "description": "private = owner only; unlisted = anyone with the share link; public = may appear in the feed (Phase 2)",
+      "enum": [
+        "private",
+        "unlisted",
+        "public"
+      ],
+      "default": "private"
+    },
+    "share_id": {
+      "type": "string",
+      "description": "Random id used in /v/:shareId links"
+    },
+    "title": {
+      "type": "string",
+      "description": "Optional title"
+    },
+    "caption": {
+      "type": "string",
+      "description": "Optional caption"
+    },
+    "source_job_id": {
+      "type": "string",
+      "description": "Generation job that produced this output"
+    },
+    "template_slug": {
+      "type": "string",
+      "description": "Style used (for 'Try this style')"
+    },
+    "moderation_status": {
+      "type": "string",
+      "description": "Safety status",
+      "enum": [
+        "not_checked",
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "not_checked"
+    },
+    "safety_result": {
+      "type": "object",
+      "description": "Result of automated photo safety check"
+    },
+    "exif_stripped": {
+      "type": "boolean",
+      "description": "Location/EXIF data removed before storage",
+      "default": false
+    },
+    "deleted": {
+      "type": "boolean",
+      "description": "Soft-deleted by owner or admin",
+      "default": false
+    },
+    "delete_after": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Scheduled permanent deletion time (retention policy)"
+    }
+  },
+  "required": [
+    "user_id",
+    "type",
+    "file_uri"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": false,
+    "delete": false
+  }
+}

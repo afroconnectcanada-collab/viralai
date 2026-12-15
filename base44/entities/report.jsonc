@@ -1,0 +1,66 @@
+// Report — Phase 2 (schema ready, feature behind a flag)
+// Phase 2 user reports on posts, comments, profiles or messages.
+{
+  "name": "Report",
+  "type": "object",
+  "properties": {
+    "reporter_id": {
+      "type": "string",
+      "description": "Reporter"
+    },
+    "target_type": {
+      "type": "string",
+      "description": "Target",
+      "enum": [
+        "post",
+        "comment",
+        "profile",
+        "message"
+      ]
+    },
+    "target_id": {
+      "type": "string",
+      "description": "Target id"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Reason"
+    },
+    "details": {
+      "type": "string",
+      "description": "Details"
+    },
+    "status": {
+      "type": "string",
+      "description": "Status",
+      "enum": [
+        "open",
+        "actioned",
+        "dismissed"
+      ],
+      "default": "open"
+    }
+  },
+  "required": [
+    "reporter_id",
+    "target_type",
+    "target_id"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "data.reporter_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": false,
+    "delete": false
+  }
+}

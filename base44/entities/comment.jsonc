@@ -1,0 +1,45 @@
+// Comment — Phase 2 (schema ready, feature behind a flag)
+// Phase 2 comments and replies.
+{
+  "name": "Comment",
+  "type": "object",
+  "properties": {
+    "post_id": {
+      "type": "string",
+      "description": "Post"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Author"
+    },
+    "parent_id": {
+      "type": "string",
+      "description": "Parent comment for replies"
+    },
+    "body": {
+      "type": "string",
+      "description": "Text"
+    },
+    "status": {
+      "type": "string",
+      "description": "Status",
+      "enum": [
+        "active",
+        "hidden",
+        "removed"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "post_id",
+    "user_id",
+    "body"
+  ],
+  "rls": {
+    "create": false,
+    "read": true,
+    "update": false,
+    "delete": false
+  }
+}

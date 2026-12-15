@@ -1,0 +1,33 @@
+// AppSetting — Phase 0
+// Admin-editable configuration (feature flags, limits, credit economics). Key/value. Defaults live in base44/shared/settings.ts.
+{
+  "name": "AppSetting",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Setting key, e.g. feature_flags, limits, economics, runway"
+    },
+    "value": {
+      "type": "object",
+      "description": "JSON value"
+    },
+    "description": {
+      "type": "string",
+      "description": "What this setting controls"
+    }
+  },
+  "required": [
+    "key"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": false,
+    "delete": false
+  }
+}

@@ -1,0 +1,152 @@
+// StyleTemplate — Phase 1
+// Creation styles. The prompt sent to the provider is never readable by ordinary users; the frontend gets public fields through the listStyles function.
+{
+  "name": "StyleTemplate",
+  "type": "object",
+  "properties": {
+    "slug": {
+      "type": "string",
+      "description": "URL-safe id, e.g. carnival-dancer"
+    },
+    "name": {
+      "type": "string",
+      "description": "Friendly name shown to users"
+    },
+    "description": {
+      "type": "string",
+      "description": "Short description shown to users"
+    },
+    "collection": {
+      "type": "string",
+      "description": "Launch collection",
+      "enum": [
+        "caribbean_vibes",
+        "funny_transformations",
+        "main_character",
+        "duo",
+        "seasonal",
+        "other"
+      ],
+      "default": "other"
+    },
+    "emoji": {
+      "type": "string",
+      "description": "Optional emoji or icon name for the style tile"
+    },
+    "preview_url": {
+      "type": "string",
+      "description": "Preview video URL (real VIRALAI generation with permission, or labelled sample)"
+    },
+    "preview_is_sample": {
+      "type": "boolean",
+      "description": "Preview is labelled sample content, not a user creation",
+      "default": true
+    },
+    "thumbnail_url": {
+      "type": "string",
+      "description": "Thumbnail image URL"
+    },
+    "prompt_text": {
+      "type": "string",
+      "description": "Hidden prompt sent to the provider (server-side only)"
+    },
+    "safety_notes": {
+      "type": "string",
+      "description": "Internal safety notes for admins"
+    },
+    "provider_key": {
+      "type": "string",
+      "description": "Provider adapter key",
+      "default": "runway"
+    },
+    "model_id": {
+      "type": "string",
+      "description": "Model id; empty = use the default model from settings"
+    },
+    "ratio": {
+      "type": "string",
+      "description": "Default aspect ratio, e.g. 720:1280",
+      "default": "720:1280"
+    },
+    "duration": {
+      "type": "number",
+      "description": "Default duration in seconds",
+      "default": 5
+    },
+    "credit_cost": {
+      "type": "integer",
+      "description": "VIRALAI credits charged per successful generation",
+      "default": 10
+    },
+    "required_plan": {
+      "type": "string",
+      "description": "Minimum plan",
+      "enum": [
+        "free",
+        "plus",
+        "pro"
+      ],
+      "default": "free"
+    },
+    "input_count": {
+      "type": "integer",
+      "description": "Number of photos required (1, or 2 for duo styles)",
+      "default": 1
+    },
+    "allow_user_prompt": {
+      "type": "boolean",
+      "description": "User may add an optional text prompt",
+      "default": true
+    },
+    "status": {
+      "type": "string",
+      "description": "testing = visible to admins only; live = visible to everyone; retired = hidden",
+      "enum": [
+        "testing",
+        "live",
+        "retired"
+      ],
+      "default": "testing"
+    },
+    "featured": {
+      "type": "boolean",
+      "description": "Featured on the homepage",
+      "default": false
+    },
+    "sort_order": {
+      "type": "integer",
+      "description": "Lower shows first",
+      "default": 100
+    },
+    "success_count": {
+      "type": "integer",
+      "description": "Completed generations",
+      "default": 0
+    },
+    "failure_count": {
+      "type": "integer",
+      "description": "Failed generations",
+      "default": 0
+    },
+    "total_provider_cost_usd": {
+      "type": "number",
+      "description": "Sum of provider cost for completed jobs",
+      "default": 0
+    }
+  },
+  "required": [
+    "slug",
+    "name",
+    "prompt_text"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": false,
+    "delete": false
+  }
+}

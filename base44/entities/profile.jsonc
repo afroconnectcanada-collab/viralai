@@ -1,0 +1,165 @@
+// Profile — Phase 1
+// Public creator profile plus private account fields. All writes go through backend functions (bootstrapUser, updateProfile) so users cannot edit their own balance, plan or status.
+{
+  "name": "Profile",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Base44 user id that owns this profile"
+    },
+    "username": {
+      "type": "string",
+      "description": "Unique handle, lowercase letters, numbers, underscores (3-24 chars)"
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Name shown on the profile"
+    },
+    "bio": {
+      "type": "string",
+      "description": "Short biography (max 160 chars)"
+    },
+    "avatar_url": {
+      "type": "string",
+      "description": "Public URL of the profile image"
+    },
+    "plan": {
+      "type": "string",
+      "description": "Membership plan",
+      "enum": [
+        "free",
+        "plus",
+        "pro"
+      ],
+      "default": "free"
+    },
+    "status": {
+      "type": "string",
+      "description": "Account status",
+      "enum": [
+        "active",
+        "suspended",
+        "deleted"
+      ],
+      "default": "active"
+    },
+    "credit_balance": {
+      "type": "integer",
+      "description": "Cached credit balance. The ledger is the source of truth; reconcileLedger checks this.",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "age_confirmed": {
+      "type": "boolean",
+      "description": "User confirmed they meet the minimum age for uploading face photos",
+      "default": false,
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "age_confirmed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When age was confirmed",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "terms_accepted_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When Terms and Community Guidelines were accepted",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "onboarding_complete": {
+      "type": "boolean",
+      "description": "Username chosen and age/terms confirmed",
+      "default": false
+    },
+    "first_video_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the first generation completed (time-to-first-video metric)",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "profile_visibility": {
+      "type": "string",
+      "description": "Who can see this profile",
+      "enum": [
+        "public",
+        "private"
+      ],
+      "default": "public"
+    }
+  },
+  "required": [
+    "user_id"
+  ],
+  "rls": {
+    "create": false,
+    "read": true,
+    "update": false,
+    "delete": false
+  }
+}

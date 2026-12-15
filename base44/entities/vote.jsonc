@@ -1,0 +1,34 @@
+// Vote — Phase 4 (schema ready, feature behind a flag)
+// Phase 4 votes/reactions on challenge entries.
+{
+  "name": "Vote",
+  "type": "object",
+  "properties": {
+    "entry_id": {
+      "type": "string",
+      "description": "Challenge entry"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Voter"
+    },
+    "reaction": {
+      "type": "string",
+      "description": "Reaction type"
+    }
+  },
+  "required": [
+    "entry_id",
+    "user_id"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": false,
+    "delete": false
+  }
+}

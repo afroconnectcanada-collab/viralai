@@ -1,0 +1,78 @@
+// CreditLedgerEntry — Phase 1
+// Append-only credit ledger. Balance = sum(amount). Entries are never edited or deleted; corrections are new entries.
+{
+  "name": "CreditLedgerEntry",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "User id"
+    },
+    "type": {
+      "type": "string",
+      "description": "Entry type",
+      "enum": [
+        "grant",
+        "purchase",
+        "subscription_allowance",
+        "reserve",
+        "commit",
+        "release",
+        "refund",
+        "expiry",
+        "admin_adjustment"
+      ]
+    },
+    "amount": {
+      "type": "integer",
+      "description": "Signed change in available credits (reserve is negative, release is positive, commit is 0)"
+    },
+    "balance_after": {
+      "type": "integer",
+      "description": "Balance after this entry, computed at write time"
+    },
+    "job_id": {
+      "type": "string",
+      "description": "Related generation job"
+    },
+    "payment_id": {
+      "type": "string",
+      "description": "Related payment (Phase 3)"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "description": "Unique key; the same key is never applied twice"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Human-readable reason"
+    },
+    "actor": {
+      "type": "string",
+      "description": "system, user id, or admin email"
+    }
+  },
+  "required": [
+    "user_id",
+    "type",
+    "amount",
+    "idempotency_key"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": false,
+    "delete": false
+  }
+}

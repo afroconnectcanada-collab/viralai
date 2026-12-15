@@ -1,0 +1,53 @@
+// AuditLog — Phase 0
+// Sensitive admin and system actions. Append-only.
+{
+  "name": "AuditLog",
+  "type": "object",
+  "properties": {
+    "actor_id": {
+      "type": "string",
+      "description": "Who did it"
+    },
+    "actor_email": {
+      "type": "string",
+      "description": "Email"
+    },
+    "actor_role": {
+      "type": "string",
+      "description": "Role"
+    },
+    "action": {
+      "type": "string",
+      "description": "e.g. settings.update, credits.adjust, template.update"
+    },
+    "target_type": {
+      "type": "string",
+      "description": "Entity name"
+    },
+    "target_id": {
+      "type": "string",
+      "description": "Entity id"
+    },
+    "before": {
+      "type": "object",
+      "description": "Value before"
+    },
+    "after": {
+      "type": "object",
+      "description": "Value after"
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": false,
+    "delete": false
+  }
+}

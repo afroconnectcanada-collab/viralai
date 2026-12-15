@@ -1,0 +1,224 @@
+// GenerationJob — Phase 1
+// One AI generation request. Created and updated only by backend functions.
+{
+  "name": "GenerationJob",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Requesting user id"
+    },
+    "provider": {
+      "type": "string",
+      "description": "Provider adapter key"
+    },
+    "model": {
+      "type": "string",
+      "description": "Model id"
+    },
+    "generation_type": {
+      "type": "string",
+      "description": "Generation type",
+      "enum": [
+        "image_to_video",
+        "text_to_video",
+        "image"
+      ],
+      "default": "image_to_video"
+    },
+    "template_slug": {
+      "type": "string",
+      "description": "Style template slug"
+    },
+    "template_id": {
+      "type": "string",
+      "description": "Style template id"
+    },
+    "input_asset_ids": {
+      "type": "array",
+      "description": "Input MediaAsset ids",
+      "items": {
+        "type": "string"
+      }
+    },
+    "prompt": {
+      "type": "string",
+      "description": "Optional user prompt (the hidden template prompt is not stored here)"
+    },
+    "settings": {
+      "type": "object",
+      "description": "ratio, duration and other provider settings"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "description": "Client-generated key; one job per key"
+    },
+    "status": {
+      "type": "string",
+      "description": "VIRALAI job state",
+      "enum": [
+        "queued",
+        "submitted",
+        "processing",
+        "finalizing",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "default": "queued"
+    },
+    "provider_job_id": {
+      "type": "string",
+      "description": "Provider task id"
+    },
+    "provider_status": {
+      "type": "string",
+      "description": "Raw provider status, e.g. RUNNING"
+    },
+    "progress": {
+      "type": "number",
+      "description": "0 to 1, when the provider reports it",
+      "default": 0
+    },
+    "error_code": {
+      "type": "string",
+      "description": "Shared error code",
+      "enum": [
+        "none",
+        "invalid_input",
+        "content_rejected",
+        "rate_limited",
+        "provider_unavailable",
+        "timeout",
+        "insufficient_credits",
+        "limit_reached",
+        "cancelled",
+        "unknown"
+      ],
+      "default": "none"
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Friendly message shown to the user"
+    },
+    "internal_error": {
+      "type": "string",
+      "description": "Provider error detail for admins",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "credits_reserved": {
+      "type": "integer",
+      "description": "Credits held when the job was created",
+      "default": 0
+    },
+    "credits_charged": {
+      "type": "integer",
+      "description": "Credits charged when the job succeeded",
+      "default": 0
+    },
+    "credit_state": {
+      "type": "string",
+      "description": "Credit reservation state",
+      "enum": [
+        "none",
+        "reserved",
+        "committed",
+        "released"
+      ],
+      "default": "none"
+    },
+    "provider_credits": {
+      "type": "number",
+      "description": "Provider credits used (estimated from model rate x duration)",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "provider_cost_usd": {
+      "type": "number",
+      "description": "Provider cost in USD",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When sent to the provider"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it reached a final state"
+    },
+    "last_polled_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last provider status check"
+    },
+    "finalizing_started_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Lock: when output copy started"
+    },
+    "output_asset_id": {
+      "type": "string",
+      "description": "Output MediaAsset id"
+    },
+    "retry_count": {
+      "type": "integer",
+      "description": "Submission retries",
+      "default": 0
+    },
+    "poll_count": {
+      "type": "integer",
+      "description": "Status checks made",
+      "default": 0
+    },
+    "is_duplicate": {
+      "type": "boolean",
+      "description": "Created by a race and superseded by an earlier job with the same idempotency key",
+      "default": false
+    },
+    "notified": {
+      "type": "boolean",
+      "description": "User was notified of the final state",
+      "default": false
+    }
+  },
+  "required": [
+    "user_id",
+    "idempotency_key"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": false,
+    "delete": false
+  }
+}

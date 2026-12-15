@@ -1,0 +1,40 @@
+// ChallengeEntry — Phase 4 (schema ready, feature behind a flag)
+// Phase 4 challenge entries.
+{
+  "name": "ChallengeEntry",
+  "type": "object",
+  "properties": {
+    "challenge_id": {
+      "type": "string",
+      "description": "Challenge"
+    },
+    "post_id": {
+      "type": "string",
+      "description": "Post"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Entrant"
+    },
+    "is_winner": {
+      "type": "boolean",
+      "description": "Winner",
+      "default": false
+    },
+    "rank": {
+      "type": "integer",
+      "description": "Final rank"
+    }
+  },
+  "required": [
+    "challenge_id",
+    "post_id",
+    "user_id"
+  ],
+  "rls": {
+    "create": false,
+    "read": true,
+    "update": false,
+    "delete": false
+  }
+}

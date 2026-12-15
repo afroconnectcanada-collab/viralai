@@ -1,0 +1,71 @@
+// ModerationEvent — Phase 1
+// Safety events: photo checks that blocked an upload, provider content rejections, reports, admin actions.
+{
+  "name": "ModerationEvent",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "User involved"
+    },
+    "job_id": {
+      "type": "string",
+      "description": "Generation job"
+    },
+    "asset_id": {
+      "type": "string",
+      "description": "Media asset"
+    },
+    "source": {
+      "type": "string",
+      "description": "Where the event came from",
+      "enum": [
+        "photo_safety_check",
+        "provider_rejection",
+        "report",
+        "takedown",
+        "admin"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "description": "e.g. nudity, minor, violence, impersonation"
+    },
+    "decision": {
+      "type": "string",
+      "description": "Outcome",
+      "enum": [
+        "blocked",
+        "allowed",
+        "flagged",
+        "removed"
+      ]
+    },
+    "details": {
+      "type": "object",
+      "description": "Raw check output"
+    },
+    "reviewed": {
+      "type": "boolean",
+      "description": "Reviewed by a human",
+      "default": false
+    },
+    "reviewer": {
+      "type": "string",
+      "description": "Admin email"
+    }
+  },
+  "required": [
+    "source"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": false,
+    "delete": false
+  }
+}

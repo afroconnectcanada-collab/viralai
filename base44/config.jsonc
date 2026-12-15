@@ -1,0 +1,20 @@
+// Base44 Project Configuration — VIRALAI
+// Full-stack project: React + Vite frontend (src/) and Base44 backend (this folder).
+{
+  "name": "viralai",
+  "description": "VIRALAI — Create. Play. Share. Go Viral. Turn an ordinary photo into extraordinary entertainment.",
+
+  // Visitors can browse styles and shared videos without logging in.
+  // Sign-up is required only when they submit a generation.
+  "visibility": "public",
+
+  "entitiesDir": "./entities",
+  "functionsDir": "./functions",
+
+  "site": {
+    "installCommand": "npm install",
+    "buildCommand": "npm run build",
+    "serveCommand": "npm run dev",
+    "outputDirectory": "dist"
+  }
+}
